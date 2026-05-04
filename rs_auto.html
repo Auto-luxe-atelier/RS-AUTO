@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS Auto</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --accent:#d4ff3a;
+  --accent-dark:#a8d420;
+  --accent-glow:rgba(212,255,58,0.2);
+  --bg:#0a0a0a;
+  --surface:#111111;
+  --surface2:#161616;
+  --surface3:#1c1c1c;
+  --border:#1e1e1e;
+  --border-lit:#2a2a2a;
+  --text:#f5f5f0;
+  --text-muted:#888880;
+  --text-dim:#3a3a35;
+  --radius:10px;
+  --tr:0.18s ease;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:0 0 60px;
+  background-image:
+    radial-gradient(ellipse at 30% 0%,rgba(212,255,58,0.06) 0%,transparent 55%),
+    radial-gradient(ellipse at 70% 100%,rgba(212,255,58,0.03) 0%,transparent 50%);
+}
+
+/* ── HERO HEADER ── */
+.hero{
+  background:linear-gradient(180deg,rgba(212,255,58,0.08) 0%,transparent 100%);
+  border-bottom:1px solid var(--border-lit);
+  padding:36px 20px 30px;
+  text-align:center;
+  margin-bottom:24px;
+  position:relative;
+}
+
+.btn-admin{
+  position:absolute;top:16px;right:16px;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--surface3);border:1px solid var(--border-lit);
+  color:var(--text-muted);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--tr);z-index:5;
+}
+.btn-admin:hover{color:var(--accent);border-color:var(--accent);transform:rotate(45deg);}
+
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:14px;}
+
+.brand-logo{
+  font-family:'Exo 2',sans-serif;
+  font-size:3.4rem;font-weight:900;
+  letter-spacing:6px;line-height:1;
+  color:var(--accent);
+  text-shadow:0 0 30px rgba(212,255,58,0.4);
+  position:relative;display:inline-block;
+}
+.brand-logo::before,
+.brand-logo::after{
+  content:'';position:absolute;top:50%;
+  width:30px;height:2px;background:var(--accent);
+  opacity:0.6;transform:translateY(-50%);
+}
+.brand-logo::before{left:-46px;}
+.brand-logo::after{right:-46px;}
+
+.brand-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(212,255,58,0.1);
+  border:1px solid rgba(212,255,58,0.25);
+  border-radius:20px;padding:5px 16px;
+  font-size:0.72rem;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);
+}
+
+.brand-sub{color:var(--text-muted);font-size:0.85rem;letter-spacing:1px;}
+
+.container{max-width:720px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:14px;}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  transition:border-color var(--tr),box-shadow var(--tr);
+}
+.card:focus-within{
+  border-color:rgba(212,255,58,0.3);
+  box-shadow:0 0 0 1px rgba(212,255,58,0.08),0 8px 32px rgba(0,0,0,0.3);
+}
+
+.card-header{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 20px;background:var(--surface2);
+  border-bottom:1px solid var(--border);
+}
+.card-icon{
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  background:rgba(212,255,58,0.1);
+  border:1px solid rgba(212,255,58,0.2);
+}
+.card-title{
+  font-family:'Exo 2',sans-serif;
+  font-weight:700;font-size:0.88rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);
+}
+
+.card-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.grid-2{grid-template-columns:1fr;}}
+
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{
+  font-size:0.72rem;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text-muted);
+}
+.field label .req{color:var(--accent);margin-left:2px;}
+.field label .opt{color:var(--text-dim);font-size:0.68rem;font-weight:400;text-transform:none;letter-spacing:0;}
+
+.field input,.field select,.field textarea{
+  background:var(--surface3);
+  border:1px solid var(--border-lit);
+  border-radius:var(--radius);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.93rem;padding:11px 14px;
+  transition:border-color var(--tr),box-shadow var(--tr);
+  width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-glow);
+}
+.field input::placeholder{color:var(--text-dim);}
+
+.field-err{font-size:0.72rem;color:#ff6b6b;display:none;}
+.field-err.show{display:block;}
+
+.cat-block{display:flex;flex-direction:column;gap:6px;}
+.cat-title{
+  font-family:'Exo 2',sans-serif;
+  font-size:0.72rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-muted);
+  padding:6px 0 8px;border-bottom:1px solid var(--border);
+  margin-bottom:4px;margin-top:4px;
+  display:flex;align-items:center;gap:8px;
+}
+.cat-title:first-child{margin-top:0;}
+.cat-title::before{
+  content:'';display:inline-block;width:3px;height:14px;
+  background:var(--accent);border-radius:2px;
+}
+
+.services-list{display:flex;flex-direction:column;gap:6px;}
+
+.svc{
+  background:var(--surface3);
+  border:1px solid var(--border-lit);
+  border-radius:var(--radius);overflow:hidden;
+  transition:border-color var(--tr);
+}
+.svc.active{border-color:var(--accent);}
+
+.svc-hdr{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;cursor:pointer;user-select:none;
+  transition:background var(--tr);
+}
+.svc-hdr:hover{background:rgba(212,255,58,0.04);}
+
+.svc-chk{
+  width:20px;height:20px;min-width:20px;
+  border:2px solid var(--border-lit);
+  border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#000;
+  transition:background var(--tr),border-color var(--tr);
+}
+.svc.active .svc-chk{background:var(--accent);border-color:var(--accent);}
+.svc-chk-ico{opacity:0;transition:opacity var(--tr);}
+.svc.active .svc-chk-ico{opacity:1;}
+
+.svc-lbl{font-size:0.9rem;font-weight:500;flex:1;line-height:1.3;}
+.svc-lbl small{display:block;font-size:0.75rem;color:var(--text-muted);font-weight:400;margin-top:2px;}
+
+.svc-body{
+  display:none;padding:0 14px 12px;
+  gap:10px;flex-wrap:wrap;align-items:center;
+}
+.svc.active .svc-body{display:flex;}
+
+.prix-wrap{position:relative;flex:1;min-width:160px;max-width:220px;}
+.prix-wrap input{
+  background:var(--surface2) !important;
+  border:1px solid var(--border-lit) !important;
+  border-radius:7px !important;
+  color:var(--accent) !important;
+  font-family:'Exo 2',sans-serif !important;
+  font-size:1.1rem !important;font-weight:700 !important;
+  padding:9px 42px 9px 13px !important;
+  width:100% !important;
+  transition:border-color var(--tr) !important;
+}
+.prix-wrap input:focus{border-color:var(--accent) !important;box-shadow:0 0 0 2px var(--accent-glow) !important;outline:none !important;}
+.prix-wrap input::placeholder{color:var(--text-dim) !important;font-size:0.82rem !important;font-weight:400 !important;}
+.prix-wrap .sfx{
+  position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  color:var(--text-muted);font-size:0.78rem;pointer-events:none;font-weight:600;
+}
+
+.svc-note{flex:1;min-width:160px;}
+.svc-note input{
+  background:var(--surface2) !important;
+  border:1px solid var(--border-lit) !important;
+  border-radius:7px !important;color:var(--text) !important;
+  font-size:0.85rem !important;padding:9px 13px !important;
+  width:100% !important;
+}
+.svc-note input:focus{border-color:var(--accent) !important;outline:none !important;}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;}
+input[type="number"]{-moz-appearance:textfield;}
+
+.total-strip{
+  background:linear-gradient(135deg,rgba(212,255,58,0.1),rgba(212,255,58,0.03));
+  border:1px solid rgba(212,255,58,0.2);
+  border-radius:12px;padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:4px;
+}
+.total-info{display:flex;flex-direction:column;gap:3px;}
+.total-lbl{font-size:0.72rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;}
+.total-det{font-size:0.8rem;color:var(--text-dim);}
+.total-val{
+  font-family:'Exo 2',sans-serif;
+  font-size:2rem;font-weight:800;
+  color:var(--accent);white-space:nowrap;
+}
+
+.btn-submit{
+  width:100%;padding:16px;
+  background:var(--accent);color:#000;
+  font-family:'Exo 2',sans-serif;
+  font-size:1.05rem;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  border:none;border-radius:12px;cursor:pointer;
+  transition:all var(--tr);
+  box-shadow:0 4px 24px rgba(212,255,58,0.25);
+  margin-top:8px;
+}
+.btn-submit:hover:not(:disabled){
+  background:var(--accent-dark);transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(212,255,58,0.4);
+}
+.btn-submit:disabled{opacity:0.6;cursor:not-allowed;}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--surface2);border:1px solid var(--border-lit);
+  border-radius:var(--radius);padding:12px 20px;
+  font-size:0.9rem;display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.5);z-index:9999;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s;
+  opacity:0;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast.success{border-left:4px solid var(--accent);}
+.toast.error{border-left:4px solid #ff5555;}
+
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.88);
+  z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--surface);border:1px solid var(--border-lit);
+  border-radius:16px;padding:26px;max-width:560px;width:100%;
+  transform:scale(0.93);transition:transform 0.25s;
+  max-height:88vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.modal-overlay.show .modal{transform:scale(1);}
+.modal-title{
+  font-family:'Exo 2',sans-serif;font-size:1.2rem;font-weight:700;
+  color:var(--accent);letter-spacing:1px;margin-bottom:18px;
+}
+.modal-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:7px 0;border-bottom:1px solid var(--border);
+  font-size:0.87rem;gap:12px;
+}
+.modal-row:last-of-type{border-bottom:none;}
+.modal-key{color:var(--text-muted);flex-shrink:0;min-width:110px;}
+.modal-val{text-align:right;color:var(--text);font-weight:500;word-break:break-word;white-space:pre-line;}
+.modal-val.hl{color:var(--accent);font-family:'Exo 2',sans-serif;font-size:1.1rem;font-weight:700;}
+
+.modal-actions{display:flex;gap:10px;margin-top:18px;}
+.modal-actions button{
+  flex:1;padding:11px;border-radius:var(--radius);
+  font-weight:700;font-family:'Exo 2',sans-serif;
+  font-size:0.95rem;letter-spacing:1px;cursor:pointer;border:none;
+  transition:all var(--tr);
+}
+.btn-cancel-m{background:var(--surface3);color:var(--text);border:1px solid var(--border-lit) !important;}
+.btn-cancel-m:hover{border-color:var(--accent) !important;}
+.btn-confirm-m{background:var(--accent);color:#000;}
+.btn-confirm-m:hover:not(:disabled){background:var(--accent-dark);}
+.btn-confirm-m:disabled{opacity:0.6;cursor:not-allowed;}
+
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,0.3);border-top-color:#000;border-radius:50%;animation:spin 0.7s linear infinite;margin-right:7px;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ADMIN */
+.admin-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.92);
+  z-index:2000;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.admin-overlay.show{opacity:1;pointer-events:all;}
+.admin-panel{
+  background:var(--surface);border:1px solid var(--border-lit);
+  border-radius:16px;max-width:760px;width:100%;
+  max-height:92vh;overflow-y:auto;
+  transform:scale(0.95);transition:transform 0.25s;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+}
+.admin-overlay.show .admin-panel{transform:scale(1);}
+
+.admin-hdr{
+  padding:20px 24px;background:var(--surface2);
+  border-bottom:1px solid var(--border-lit);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;border-radius:16px 16px 0 0;
+}
+.admin-hdr-title{
+  font-family:'Exo 2',sans-serif;font-size:1.15rem;font-weight:700;
+  color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+}
+.admin-close{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--surface3);border:1px solid var(--border-lit);
+  color:var(--text);cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--tr);
+}
+.admin-close:hover{color:#ff5555;border-color:#ff5555;}
+
+.admin-body{padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+
+.admin-pwd{
+  display:flex;flex-direction:column;gap:14px;align-items:center;
+  padding:30px 20px;
+}
+.admin-pwd-icon{font-size:42px;margin-bottom:6px;}
+.admin-pwd-title{
+  font-family:'Exo 2',sans-serif;font-size:1.05rem;font-weight:600;color:var(--text);
+}
+.admin-pwd-sub{font-size:0.82rem;color:var(--text-muted);text-align:center;}
+.admin-pwd input{
+  background:var(--surface3);border:1px solid var(--border-lit);
+  border-radius:var(--radius);padding:12px 16px;color:var(--text);
+  font-size:1rem;width:100%;max-width:280px;text-align:center;letter-spacing:3px;
+}
+.admin-pwd input:focus{outline:none;border-color:var(--accent);}
+.admin-pwd button{
+  background:var(--accent);color:#000;border:none;
+  padding:11px 28px;border-radius:var(--radius);
+  font-family:'Exo 2',sans-serif;font-weight:700;
+  letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;
+  transition:all var(--tr);
+}
+.admin-pwd button:hover{background:var(--accent-dark);}
+.admin-pwd-err{color:#ff6b6b;font-size:0.8rem;display:none;}
+.admin-pwd-err.show{display:block;}
+
+.admin-section-title{
+  font-family:'Exo 2',sans-serif;
+  font-size:0.78rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-muted);
+  display:flex;align-items:center;gap:8px;margin-bottom:4px;
+}
+.admin-section-title::before{
+  content:'';width:3px;height:14px;
+  background:var(--accent);border-radius:2px;
+}
+
+.admin-cat-block{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;margin-bottom:10px;
+}
+.admin-cat-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;
+}
+.admin-cat-name-input{
+  background:var(--surface3) !important;border:1px solid var(--border-lit) !important;
+  border-radius:6px !important;padding:7px 10px !important;color:var(--accent) !important;
+  font-family:'Exo 2',sans-serif !important;font-weight:700 !important;font-size:0.95rem !important;
+  letter-spacing:1px !important;flex:1 !important;
+}
+.admin-cat-name-input:focus{outline:none !important;border-color:var(--accent) !important;}
+
+.admin-svc-row{
+  background:var(--surface3);border:1px solid var(--border-lit);
+  border-radius:8px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.admin-svc-icon-input{
+  width:48px !important;flex-shrink:0;text-align:center;
+  background:var(--surface2) !important;border:1px solid var(--border-lit) !important;
+  border-radius:6px !important;padding:7px !important;color:var(--text) !important;
+  font-size:1rem !important;
+}
+.admin-svc-fields{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.admin-svc-fields input{
+  background:var(--surface2) !important;border:1px solid var(--border-lit) !important;
+  border-radius:6px !important;padding:7px 10px !important;color:var(--text) !important;
+  font-size:0.85rem !important;width:100% !important;
+}
+.admin-svc-fields input:focus{outline:none !important;border-color:var(--accent) !important;}
+.admin-svc-fields .svc-label-input{font-weight:600 !important;font-size:0.9rem !important;}
+.admin-svc-fields .svc-sub-input{color:var(--text-muted) !important;font-size:0.78rem !important;}
+
+.admin-svc-note-toggle{
+  display:flex;align-items:center;gap:5px;
+  font-size:0.7rem;color:var(--text-muted);cursor:pointer;
+  padding:5px 9px;border-radius:5px;
+  background:var(--surface2);border:1px solid var(--border-lit);
+  white-space:nowrap;transition:all var(--tr);user-select:none;
+}
+.admin-svc-note-toggle.on{color:var(--accent);border-color:var(--accent);}
+
+.admin-svc-del{
+  width:28px;height:28px;border-radius:6px;
+  background:transparent;border:1px solid var(--border-lit);
+  color:var(--text-muted);cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all var(--tr);
+}
+.admin-svc-del:hover{color:#ff5555;border-color:#ff5555;background:rgba(255,85,85,0.08);}
+
+.admin-add-svc-btn{
+  background:transparent;border:1px dashed var(--border-lit);
+  color:var(--text-muted);padding:10px;
+  border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;font-weight:500;width:100%;
+  transition:all var(--tr);
+}
+.admin-add-svc-btn:hover{color:var(--accent);border-color:var(--accent);background:rgba(212,255,58,0.04);}
+
+.admin-add-cat{display:flex;gap:8px;}
+.admin-add-cat input{
+  flex:1;background:var(--surface3);border:1px solid var(--border-lit);
+  border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.9rem;
+}
+.admin-add-cat input:focus{outline:none;border-color:var(--accent);}
+.admin-add-cat button{
+  background:var(--surface3);border:1px solid var(--accent);
+  color:var(--accent);padding:10px 18px;
+  border-radius:8px;cursor:pointer;font-weight:700;
+  font-family:'Exo 2',sans-serif;letter-spacing:1px;font-size:0.85rem;
+  transition:all var(--tr);white-space:nowrap;
+}
+.admin-add-cat button:hover{background:var(--accent);color:#000;}
+
+.admin-cat-del{
+  background:transparent;border:1px solid var(--border-lit);
+  color:var(--text-muted);font-size:11px;padding:6px 10px;
+  border-radius:6px;cursor:pointer;
+  font-family:'Exo 2',sans-serif;letter-spacing:1px;
+  transition:all var(--tr);white-space:nowrap;
+}
+.admin-cat-del:hover{color:#ff5555;border-color:#ff5555;}
+
+.admin-footer{
+  position:sticky;bottom:0;
+  background:var(--surface2);border-top:1px solid var(--border-lit);
+  padding:14px 24px;
+  display:flex;gap:10px;justify-content:space-between;align-items:center;
+  border-radius:0 0 16px 16px;flex-wrap:wrap;
+}
+.admin-status{font-size:0.78rem;color:var(--text-muted);}
+.admin-status.saved{color:var(--accent);}
+.admin-footer-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.admin-footer-actions button{
+  padding:10px 18px;border-radius:8px;
+  font-family:'Exo 2',sans-serif;font-weight:700;
+  letter-spacing:1px;cursor:pointer;font-size:0.85rem;
+  transition:all var(--tr);text-transform:uppercase;
+}
+.admin-btn-reset{background:var(--surface3);border:1px solid var(--border-lit);color:var(--text-muted);}
+.admin-btn-reset:hover{color:#ff5555;border-color:#ff5555;}
+.admin-btn-save{background:var(--accent);border:none;color:#000;}
+.admin-btn-save:hover{background:var(--accent-dark);}
+.admin-btn-save:disabled{opacity:0.6;cursor:not-allowed;}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <button class="btn-admin" id="btn-admin" title="Administration">⚙</button>
+  <div class="brand">
+    <div class="brand-logo">RS AUTO</div>
+    <div class="brand-badge">✦ Covering & Detailing ✦</div>
+    <div class="brand-sub">Atelier de revêtement automobile — Réservation</div>
+  </div>
+</div>
+
+<div class="container">
+<form id="form" novalidate>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🚗</div>
+      <div class="card-title">Véhicule</div>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="field">
+          <label>Marque <span class="req">*</span></label>
+          <input type="text" id="marque" placeholder="Ex : Audi">
+          <div class="field-err" id="err-marque">Champ obligatoire.</div>
+        </div>
+        <div class="field">
+          <label>Modèle <span class="req">*</span></label>
+          <input type="text" id="modele" placeholder="Ex : A3">
+          <div class="field-err" id="err-modele">Champ obligatoire.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Année <span class="req">*</span></label>
+          <input type="number" id="annee" min="1990" max="2030" placeholder="Ex : 2021">
+          <div class="field-err" id="err-annee">Champ obligatoire.</div>
+        </div>
+        <div class="field">
+          <label>Couleur <span class="opt">(facultatif)</span></label>
+          <input type="text" id="couleur" placeholder="Ex : Noir métallisé">
+        </div>
+      </div>
+      <div class="field">
+        <label>Immatriculation <span class="opt">(facultatif)</span></label>
+        <input type="text" id="matricule" placeholder="Ex : AB-123-CD">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">✨</div>
+      <div class="card-title">Services & Prix</div>
+    </div>
+    <div class="card-body">
+      <div id="services-container"></div>
+      <div class="field-err" id="err-services">Sélectionnez au moins un service.</div>
+      <div class="total-strip">
+        <div class="total-info">
+          <div class="total-lbl">Total estimé</div>
+          <div class="total-det" id="total-det">Aucun service sélectionné</div>
+        </div>
+        <div class="total-val" id="total-val">— €</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📅</div>
+      <div class="card-title">Rendez-vous</div>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="field">
+          <label>Date <span class="req">*</span></label>
+          <input type="date" id="daterdv">
+          <div class="field-err" id="err-daterdv">Date obligatoire.</div>
+        </div>
+        <div class="field">
+          <label>Heure <span class="req">*</span></label>
+          <input type="time" id="heure" min="08:00" max="18:00" step="1800">
+          <div class="field-err" id="err-heure">Heure obligatoire.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Remarques <span class="opt">(facultatif)</span></label>
+        <textarea id="remarques" rows="3" placeholder="Détails supplémentaires, zones particulières à traiter…" style="resize:vertical;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <div class="card-title">Client</div>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="field">
+          <label>Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" autocomplete="given-name" placeholder="Prénom">
+          <div class="field-err" id="err-prenom">Champ obligatoire.</div>
+        </div>
+        <div class="field">
+          <label>Nom <span class="req">*</span></label>
+          <input type="text" id="nom" autocomplete="family-name" placeholder="Nom">
+          <div class="field-err" id="err-nom">Champ obligatoire.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Téléphone <span class="req">*</span></label>
+        <input type="tel" id="tel" autocomplete="tel" placeholder="Ex : 06 12 34 56 78">
+        <div class="field-err" id="err-tel">Champ obligatoire.</div>
+      </div>
+      <div class="field">
+        <label>Email <span class="opt">(facultatif)</span></label>
+        <input type="email" id="email" autocomplete="email" placeholder="exemple@email.fr">
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-submit" id="btn-submit">✦ Confirmer la réservation</button>
+
+</form>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title">✨ Récapitulatif</div>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel-m" id="btn-cancel">Modifier</button>
+      <button class="btn-confirm-m" id="btn-confirm">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-panel">
+    <div class="admin-hdr">
+      <div class="admin-hdr-title">⚙ Administration RS Auto</div>
+      <button class="admin-close" id="admin-close">✕</button>
+    </div>
+    <div class="admin-pwd" id="admin-pwd-step">
+      <div class="admin-pwd-icon">🔒</div>
+      <div class="admin-pwd-title">Accès administration</div>
+      <div class="admin-pwd-sub">Entrez le mot de passe pour gérer les services</div>
+      <input type="password" id="admin-pwd-input" placeholder="••••••••" autocomplete="off">
+      <div class="admin-pwd-err" id="admin-pwd-err">Mot de passe incorrect</div>
+      <button id="admin-pwd-btn">Connexion</button>
+    </div>
+    <div class="admin-body" id="admin-edit-step" style="display:none;">
+      <div>
+        <div class="admin-section-title">Catégories & Services</div>
+        <div id="admin-categories"></div>
+      </div>
+      <div>
+        <div class="admin-section-title">Ajouter une nouvelle catégorie</div>
+        <div class="admin-add-cat">
+          <input type="text" id="new-cat-name" placeholder="Nom de la catégorie">
+          <button id="btn-add-cat">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+    <div class="admin-footer" id="admin-footer" style="display:none;">
+      <div class="admin-status" id="admin-status">Modifications non enregistrées</div>
+      <div class="admin-footer-actions">
+        <button class="admin-btn-reset" id="btn-reset">Réinitialiser</button>
+        <button class="admin-btn-save" id="btn-save">💾 Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toast-icon"></span>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+
+const CLIENT = {
+  nom: "RS Auto",
+  webhookURL: "https://n8n-hetzner.duckdns.org/webhook/rsauto",
+  webhookConfigURL: "https://n8n-hetzner.duckdns.org/webhook/rsauto-config",
+  joursFermes: [0],
+  devise: "€",
+  adminPassword: "rsauto2025",
+  storageKey: "rsauto_services_v1"
+}
+
+/* ─── Les 8 services exacts demandés ─── */
+const SERVICES_DEFAULT = {
+  categories: [
+    {
+      id: "revetement",
+      nom: "Revêtement & Films",
+      services: [
+        { id:"covering",     icon:"🎨", label:"Covering autocollant",   sub:"Revêtement automobile / changement de couleur", hasNote:true },
+        { id:"film_teinte",  icon:"🪟", label:"Film teinté vitres",      sub:"Pose de films teintés sur vitres",              hasNote:true },
+        { id:"ppf",          icon:"🛡️", label:"Protection PPF",          sub:"Film de protection peinture" }
+      ]
+    },
+    {
+      id: "ciel_toit",
+      nom: "Ciel de Toit & Intérieur",
+      services: [
+        { id:"ciel_renov",   icon:"🔧", label:"Rénovation ciel de toit", sub:"Recollage / remplacement tissu" },
+        { id:"ciel_couleur", icon:"🎨", label:"Changement couleur ciel", sub:"Habillage couleur sur mesure",                  hasNote:true },
+        { id:"plast_peint",  icon:"🖌️", label:"Peinture plastique",      sub:"Peinture des plastiques intérieurs",            hasNote:true }
+      ]
+    },
+    {
+      id: "eclairage",
+      nom: "Éclairage",
+      services: [
+        { id:"led_ambiance", icon:"💡", label:"Éclairage d'ambiance",    sub:"Installation LED intérieure",                   hasNote:true },
+        { id:"ciel_etoile",  icon:"⭐", label:"Ciel étoilé",              sub:"Installation fibre optique sur mesure" }
+      ]
+    }
+  ]
+}
+
+let CONFIG = null
+let DRAFT = null
+let svcState = {}
+let adminAuthed = false
+
+document.title = CLIENT.nom
+
+function loadInitialConfig() {
+  const local = localStorage.getItem(CLIENT.storageKey)
+  if (local) {
+    try {
+      const parsed = JSON.parse(local)
+      if (parsed && parsed.categories && Array.isArray(parsed.categories)) return parsed
+    } catch(e) {}
+  }
+  return JSON.parse(JSON.stringify(SERVICES_DEFAULT))
+}
+
+async function tryFetchN8nConfig() {
+  try {
+    const ctrl = new AbortController()
+    const timeout = setTimeout(() => ctrl.abort(), 4000)
+    const res = await fetch(CLIENT.webhookConfigURL + "?action=get", { signal: ctrl.signal })
+    clearTimeout(timeout)
+    if (!res.ok) return null
+    const data = await res.json()
+    if (data && data.categories && Array.isArray(data.categories) && data.categories.length > 0) return data
+  } catch(e) {}
+  return null
+}
+
+function escapeHtml(t) {
+  if (t === undefined || t === null) return ''
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+
+function renderForm() {
+  const container = document.getElementById('services-container')
+  container.innerHTML = ''
+  svcState = {}
+
+  if (!CONFIG || !CONFIG.categories || CONFIG.categories.length === 0) {
+    container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">Aucun service configuré. Cliquez sur ⚙ pour en ajouter.</div>'
+    return
+  }
+
+  CONFIG.categories.forEach(cat => {
+    const catBlock = document.createElement('div')
+    catBlock.className = 'cat-block'
+    catBlock.innerHTML = `
+      <div class="cat-title">${escapeHtml(cat.nom)}</div>
+      <div class="services-list" id="cat-${cat.id}"></div>
+    `
+    container.appendChild(catBlock)
+    const list = catBlock.querySelector('#cat-' + cat.id)
+
+    cat.services.forEach(s => {
+      svcState[s.id] = { active:false, prix:'', note:'' }
+      const el = document.createElement('div')
+      el.className = 'svc'
+      el.id = 'svc-' + s.id
+      el.innerHTML = `
+        <div class="svc-hdr" id="shdr-${s.id}">
+          <div class="svc-chk"><span class="svc-chk-ico">✓</span></div>
+          <div class="svc-lbl">
+            ${escapeHtml(s.icon || '✦')} ${escapeHtml(s.label)}
+            ${s.sub ? `<small>${escapeHtml(s.sub)}</small>` : ''}
+          </div>
+        </div>
+        <div class="svc-body" id="sbody-${s.id}">
+          ${s.hasNote ? `<div class="svc-note"><input type="text" id="snote-${s.id}" placeholder="Préciser (couleur, zone…)"></div>` : ''}
+          <div class="prix-wrap">
+            <input type="number" id="sprix-${s.id}" min="0" step="0.01" placeholder="Prix">
+            <span class="sfx">${CLIENT.devise}</span>
+          </div>
+        </div>
+      `
+      list.appendChild(el)
+
+      el.querySelector('#shdr-' + s.id).addEventListener('click', () => {
+        svcState[s.id].active = !svcState[s.id].active
+        el.classList.toggle('active', svcState[s.id].active)
+        if (svcState[s.id].active) {
+          setTimeout(() => {
+            const inp = document.getElementById('sprix-' + s.id)
+            if (inp) inp.focus()
+          }, 60)
+        } else {
+          svcState[s.id].prix = ''
+          svcState[s.id].note = ''
+          const pInp = document.getElementById('sprix-' + s.id)
+          if (pInp) pInp.value = ''
+          if (s.hasNote) {
+            const nInp = document.getElementById('snote-' + s.id)
+            if (nInp) nInp.value = ''
+          }
+        }
+        calculTotal()
+      })
+
+      const pInp = document.getElementById('sprix-' + s.id)
+      if (pInp) pInp.addEventListener('input', function() {
+        svcState[s.id].prix = this.value
+        calculTotal()
+      })
+      if (s.hasNote) {
+        const nInp = document.getElementById('snote-' + s.id)
+        if (nInp) nInp.addEventListener('input', function() {
+          svcState[s.id].note = this.value
+        })
+      }
+    })
+  })
+  calculTotal()
+}
+
+function getAllServices() {
+  const arr = []
+  if (!CONFIG || !CONFIG.categories) return arr
+  CONFIG.categories.forEach(c => c.services.forEach(s => arr.push({ ...s, catId:c.id })))
+  return arr
+}
+
+document.getElementById('daterdv').min = new Date().toISOString().split('T')[0]
+document.getElementById('daterdv').addEventListener('change', function() {
+  const d = new Date(this.value + 'T12:00:00')
+  if (CLIENT.joursFermes.includes(d.getDay())) {
+    showToast("Fermé ce jour — choisissez une autre date.", 'error')
+    this.value = ''
+  }
+})
+
+function calculTotal() {
+  let total = 0
+  const lignes = []
+  const services = getAllServices()
+  services.forEach(s => {
+    if (svcState[s.id] && svcState[s.id].active) {
+      const p = parseFloat(svcState[s.id].prix) || 0
+      if (p > 0) { total += p; lignes.push(p.toLocaleString('fr-FR') + ' ' + CLIENT.devise) }
+    }
+  })
+  const valEl = document.getElementById('total-val')
+  const detEl = document.getElementById('total-det')
+  const actifs = services.filter(s => svcState[s.id] && svcState[s.id].active).length
+  if (total > 0) {
+    valEl.textContent = total.toLocaleString('fr-FR') + ' ' + CLIENT.devise
+    detEl.textContent = lignes.join(' + ')
+  } else {
+    valEl.textContent = '— ' + CLIENT.devise
+    detEl.textContent = actifs > 0 ? 'Prix non renseigné' : 'Aucun service sélectionné'
+  }
+}
+
+function showErr(id, show) {
+  const el = document.getElementById('err-' + id)
+  if (el) show ? el.classList.add('show') : el.classList.remove('show')
+}
+
+function validateForm() {
+  let ok = true
+  const champs = ['marque','modele','annee','daterdv','heure','prenom','nom','tel']
+  champs.forEach(id => {
+    const v = document.getElementById(id).value
+    const empty = !v || v.trim() === ''
+    showErr(id, empty)
+    if (empty) ok = false
+  })
+  const services = getAllServices()
+  const actifs = services.filter(s => svcState[s.id] && svcState[s.id].active)
+  showErr('services', actifs.length === 0)
+  if (actifs.length === 0) ok = false
+  return ok
+}
+
+function buildRecap() {
+  const services = getAllServices()
+  const svcListe = services
+    .filter(s => svcState[s.id] && svcState[s.id].active)
+    .map(s => {
+      const p = svcState[s.id].prix ? ' — ' + Number(svcState[s.id].prix).toLocaleString('fr-FR') + ' ' + CLIENT.devise : ''
+      const n = s.hasNote && svcState[s.id].note ? ' (' + svcState[s.id].note + ')' : ''
+      return s.icon + ' ' + s.label + n + p
+    }).join('\n')
+  const total = services.reduce((acc, s) => {
+    if (svcState[s.id] && svcState[s.id].active) acc += parseFloat(svcState[s.id].prix) || 0
+    return acc
+  }, 0)
+  const rows = [
+    ['Véhicule',  document.getElementById('marque').value + ' ' + document.getElementById('modele').value + ' ' + document.getElementById('annee').value],
+    ['Couleur',   document.getElementById('couleur').value || '—'],
+    ['Immat.',    document.getElementById('matricule').value || '—'],
+    ['Services',  svcListe],
+    ['Total',     total > 0 ? total.toLocaleString('fr-FR') + ' ' + CLIENT.devise : '—', true],
+    ['Date RDV',  document.getElementById('daterdv').value],
+    ['Heure',     document.getElementById('heure').value],
+    ['Remarques', document.getElementById('remarques').value || '—'],
+    ['Prénom',    document.getElementById('prenom').value],
+    ['Nom',       document.getElementById('nom').value],
+    ['Téléphone', document.getElementById('tel').value],
+    ['Email',     document.getElementById('email').value || '—'],
+  ]
+  document.getElementById('modal-body').innerHTML = rows.map(([k,v,hl]) =>
+    `<div class="modal-row">
+      <span class="modal-key">${k}</span>
+      <span class="modal-val${hl ? ' hl' : ''}">${escapeHtml(v)}</span>
+    </div>`
+  ).join('')
+}
+
+const modalOverlay = document.getElementById('modal-overlay')
+const btnCancel    = document.getElementById('btn-cancel')
+const btnConfirm   = document.getElementById('btn-confirm')
+
+function openModal()  { buildRecap(); modalOverlay.classList.add('show') }
+function closeModal() {
+  modalOverlay.classList.remove('show')
+  btnConfirm.disabled = false
+  btnConfirm.textContent = 'Confirmer'
+}
+
+btnCancel.addEventListener('click', closeModal)
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal() })
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeAdmin() } })
+
+document.getElementById('form').addEventListener('submit', function(e) {
+  e.preventDefault()
+  if (!validateForm()) { showToast('Veuillez corriger les champs manquants.', 'error'); return }
+  openModal()
+})
+
+btnConfirm.addEventListener('click', async function() {
+  btnConfirm.disabled = true
+  btnConfirm.innerHTML = '<span class="spinner"></span>Envoi…'
+  closeModal()
+  document.getElementById('btn-submit').disabled = true
+  document.getElementById('btn-submit').innerHTML = '<span class="spinner"></span>Envoi en cours…'
+
+  const services = getAllServices()
+  const servicesData = services
+    .filter(s => svcState[s.id] && svcState[s.id].active)
+    .map(s => ({
+      service: s.label,
+      note: s.hasNote ? svcState[s.id].note : '',
+      prix: svcState[s.id].prix || '0'
+    }))
+  const total = servicesData.reduce((acc, s) => acc + parseFloat(s.prix || 0), 0)
+  const data = {
+    marque:    document.getElementById('marque').value,
+    modele:    document.getElementById('modele').value,
+    annee:     document.getElementById('annee').value,
+    couleur:   document.getElementById('couleur').value || '',
+    matricule: document.getElementById('matricule').value || '',
+    services:  servicesData,
+    total:     total,
+    devise:    CLIENT.devise,
+    date_rdv:  document.getElementById('daterdv').value,
+    heure:     document.getElementById('heure').value,
+    remarques: document.getElementById('remarques').value || '',
+    prenom:    document.getElementById('prenom').value,
+    nom:       document.getElementById('nom').value,
+    telephone: document.getElementById('tel').value,
+    email:     document.getElementById('email').value || '',
+  }
+  try {
+    const res = await fetch(CLIENT.webhookURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    if (!res.ok) throw new Error('Erreur ' + res.status)
+    showToast('Réservation confirmée ✅', 'success')
+    document.getElementById('form').reset()
+    renderForm()
+  } catch(err) {
+    showToast("Erreur lors de l'envoi.", 'error')
+    console.error(err)
+  } finally {
+    document.getElementById('btn-submit').disabled = false
+    document.getElementById('btn-submit').textContent = '✦ Confirmer la réservation'
+    btnConfirm.disabled = false
+    btnConfirm.textContent = 'Confirmer'
+  }
+})
+
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast')
+  document.getElementById('toast-icon').textContent = type === 'success' ? '✅' : '❌'
+  document.getElementById('toast-msg').textContent = msg
+  t.className = 'toast ' + type
+  t.classList.add('show')
+  setTimeout(() => t.classList.remove('show'), 4000)
+}
+
+/* ── ADMIN ── */
+const adminOverlay = document.getElementById('admin-overlay')
+const adminPwdStep = document.getElementById('admin-pwd-step')
+const adminEditStep = document.getElementById('admin-edit-step')
+const adminFooter = document.getElementById('admin-footer')
+
+document.getElementById('btn-admin').addEventListener('click', () => {
+  adminOverlay.classList.add('show')
+  if (!adminAuthed) {
+    adminPwdStep.style.display = 'flex'
+    adminEditStep.style.display = 'none'
+    adminFooter.style.display = 'none'
+    setTimeout(() => document.getElementById('admin-pwd-input').focus(), 100)
+  }
+})
+
+function closeAdmin() {
+  adminOverlay.classList.remove('show')
+  document.getElementById('admin-pwd-input').value = ''
+  document.getElementById('admin-pwd-err').classList.remove('show')
+}
+
+document.getElementById('admin-close').addEventListener('click', closeAdmin)
+adminOverlay.addEventListener('click', e => { if (e.target === adminOverlay) closeAdmin() })
+
+function tryLogin() {
+  const pwd = document.getElementById('admin-pwd-input').value
+  if (pwd === CLIENT.adminPassword) {
+    adminAuthed = true
+    document.getElementById('admin-pwd-err').classList.remove('show')
+    adminPwdStep.style.display = 'none'
+    adminEditStep.style.display = 'flex'
+    adminFooter.style.display = 'flex'
+    DRAFT = JSON.parse(JSON.stringify(CONFIG))
+    renderAdmin()
+    setStatus('saved', 'Configuration chargée')
+  } else {
+    document.getElementById('admin-pwd-err').classList.add('show')
+  }
+}
+
+document.getElementById('admin-pwd-btn').addEventListener('click', tryLogin)
+document.getElementById('admin-pwd-input').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin() })
+
+function setStatus(state, txt) {
+  const el = document.getElementById('admin-status')
+  el.textContent = txt
+  el.classList.toggle('saved', state === 'saved')
+}
+function markDirty() { setStatus('dirty', '● Modifications non enregistrées') }
+
+function renderAdmin() {
+  const root = document.getElementById('admin-categories')
+  root.innerHTML = ''
+  if (!DRAFT.categories.length) {
+    root.innerHTML = '<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.85rem;">Aucune catégorie. Ajoutez-en une ci-dessous.</div>'
+    return
+  }
+  DRAFT.categories.forEach((cat, ci) => {
+    const block = document.createElement('div')
+    block.className = 'admin-cat-block'
+    block.innerHTML = `
+      <div class="admin-cat-hdr">
+        <input type="text" class="admin-cat-name-input" value="${escapeHtml(cat.nom)}" data-ci="${ci}" data-field="catname">
+        <button class="admin-cat-del" data-ci="${ci}">✕ Catégorie</button>
+      </div>
+      <div id="admin-cat-svcs-${ci}"></div>
+      <button class="admin-add-svc-btn" data-ci="${ci}">+ Ajouter un service</button>
+    `
+    root.appendChild(block)
+    const svcRoot = block.querySelector('#admin-cat-svcs-' + ci)
+    cat.services.forEach((s, si) => {
+      const row = document.createElement('div')
+      row.className = 'admin-svc-row'
+      row.innerHTML = `
+        <input type="text" class="admin-svc-icon-input" value="${escapeHtml(s.icon||'')}" maxlength="2" data-ci="${ci}" data-si="${si}" data-field="icon">
+        <div class="admin-svc-fields">
+          <input type="text" class="svc-label-input" value="${escapeHtml(s.label||'')}" placeholder="Nom du service" data-ci="${ci}" data-si="${si}" data-field="label">
+          <input type="text" class="svc-sub-input" value="${escapeHtml(s.sub||'')}" placeholder="Description courte" data-ci="${ci}" data-si="${si}" data-field="sub">
+        </div>
+        <div class="admin-svc-note-toggle ${s.hasNote?'on':''}" data-ci="${ci}" data-si="${si}">📝 Note</div>
+        <button class="admin-svc-del" data-ci="${ci}" data-si="${si}">🗑</button>
+      `
+      svcRoot.appendChild(row)
+    })
+  })
+  root.querySelectorAll('input[data-field]').forEach(inp => {
+    inp.addEventListener('input', function() {
+      const ci = parseInt(this.dataset.ci)
+      const si = this.dataset.si !== undefined ? parseInt(this.dataset.si) : null
+      const field = this.dataset.field
+      if (field === 'catname') { DRAFT.categories[ci].nom = this.value }
+      else { DRAFT.categories[ci].services[si][field] = this.value }
+      markDirty()
+    })
+  })
+  root.querySelectorAll('.admin-svc-note-toggle').forEach(lbl => {
+    lbl.addEventListener('click', function() {
+      const ci = parseInt(this.dataset.ci)
+      const si = parseInt(this.dataset.si)
+      const cur = DRAFT.categories[ci].services[si].hasNote
+      DRAFT.categories[ci].services[si].hasNote = !cur
+      this.classList.toggle('on', !cur)
+      markDirty()
+    })
+  })
+  root.querySelectorAll('.admin-svc-del').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const ci = parseInt(this.dataset.ci)
+      const si = parseInt(this.dataset.si)
+      if (confirm('Supprimer le service "' + DRAFT.categories[ci].services[si].label + '" ?')) {
+        DRAFT.categories[ci].services.splice(si, 1)
+        renderAdmin(); markDirty()
+      }
+    })
+  })
+  root.querySelectorAll('.admin-cat-del').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const ci = parseInt(this.dataset.ci)
+      if (confirm('Supprimer toute la catégorie "' + DRAFT.categories[ci].nom + '" ?')) {
+        DRAFT.categories.splice(ci, 1)
+        renderAdmin(); markDirty()
+      }
+    })
+  })
+  root.querySelectorAll('.admin-add-svc-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const ci = parseInt(this.dataset.ci)
+      const newId = 'svc_' + Date.now() + '_' + Math.floor(Math.random()*1000)
+      DRAFT.categories[ci].services.push({ id:newId, icon:'✦', label:'Nouveau service', sub:'', hasNote:false })
+      renderAdmin(); markDirty()
+    })
+  })
+}
+
+document.getElementById('btn-add-cat').addEventListener('click', () => {
+  const inp = document.getElementById('new-cat-name')
+  const nom = inp.value.trim()
+  if (!nom) { showToast('Entrez un nom de catégorie', 'error'); return }
+  const newId = 'cat_' + Date.now() + '_' + Math.floor(Math.random()*1000)
+  DRAFT.categories.push({ id:newId, nom:nom, services:[] })
+  inp.value = ''
+  renderAdmin(); markDirty()
+})
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (confirm('Réinitialiser aux services par défaut ?')) {
+    DRAFT = JSON.parse(JSON.stringify(SERVICES_DEFAULT))
+    renderAdmin(); markDirty()
+  }
+})
+
+document.getElementById('btn-save').addEventListener('click', async function() {
+  this.disabled = true
+  this.innerHTML = '<span class="spinner"></span>Envoi…'
+  localStorage.setItem(CLIENT.storageKey, JSON.stringify(DRAFT))
+  let n8nOk = false
+  try {
+    const res = await fetch(CLIENT.webhookConfigURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action:'save', config:DRAFT })
+    })
+    n8nOk = res.ok
+  } catch(e) { n8nOk = false }
+  CONFIG = JSON.parse(JSON.stringify(DRAFT))
+  renderForm()
+  this.disabled = false
+  this.textContent = '💾 Enregistrer'
+  if (n8nOk) {
+    showToast('Services enregistrés ✅ (local + n8n)', 'success')
+    setStatus('saved', '✓ Sauvegardé localement et sur n8n')
+  } else {
+    showToast('Sauvegardé localement (n8n indisponible)', 'success')
+    setStatus('saved', '✓ Sauvegardé localement uniquement')
+  }
+})
+
+/* ── INIT : affichage immédiat ── */
+CONFIG = loadInitialConfig()
+renderForm()
+
+/* n8n en arrière-plan, sans bloquer */
+;(async function() {
+  const fromN8n = await tryFetchN8nConfig()
+  if (fromN8n) {
+    CONFIG = fromN8n
+    localStorage.setItem(CLIENT.storageKey, JSON.stringify(fromN8n))
+    renderForm()
+  }
+})()
+
+</script>
+</body>
+</html>
